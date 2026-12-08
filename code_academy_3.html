@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Code Academy – Learn Variables, Loops &amp; Classes</title>
+    <style>
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --bg: #fff7ec;
+        --card: #fff;
+        --tx: #23203a;
+        --mu: #6b6785;
+        --br: #e8def8;
+        --p1: #7c3aed;
+        --p2: #ec4899;
+        --p3: #f59e0b;
+        --p4: #06b6d4;
+        --p5: #22c55e;
+        --code: #1e1b3a;
+        --codet: #f3e8ff;
+        --chip: #0e7490;
+        --err: #be123c;
+        --link: #6d28d9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #150f2b;
+          --card: #201845;
+          --tx: #f1ecff;
+          --mu: #b3a9d6;
+          --br: #3a2f6b;
+          --code: #0d0922;
+          --chip: #67e8f9;
+          --err: #fda4af;
+          --link: #c4b5fd;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :focus-visible {
+        outline: 3px solid var(--p4);
+        outline-offset: 3px;
+      }
+      button, input, textarea, iframe {
+        max-width: 100%;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          16px/1.6 "Trebuchet MS",
+          system-ui,
+          sans-serif;
+      }
+      nav {
+        background: linear-gradient(90deg, #6d28d9, #be185d, #b45309);
+        padding: 10px 16px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 5;
+      }
+      nav b {
+        color: #fff;
+        font-size: 19px;
+        margin-right: auto;
+      }
+      nav button {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        border: 0;
+        border-radius: 99px;
+        padding: 6px 14px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+      }
+      nav button.on,
+      nav button:hover {
+        background: #fff;
+        color: var(--p1);
+      }
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 18px;
+      }
+      h1,
+      h2 {
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: 30px;
+        background: linear-gradient(90deg, var(--p1), var(--p2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .card {
+        background: var(--card);
+        border: 2px solid var(--br);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .c1 {
+        border-color: var(--p1);
+      }
+      .c2 {
+        border-color: var(--p2);
+      }
+      .c3 {
+        border-color: var(--p3);
+      }
+      .c4 {
+        border-color: var(--p4);
+      }
+      .c5 {
+        border-color: var(--p5);
+      }
+      .hero {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+      }
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      input,
+      textarea {
+        font: inherit;
+        color: var(--tx);
+        background: var(--card);
+        border: 2px solid var(--br);
+        border-radius: 10px;
+        padding: 9px;
+        width: 100%;
+      }
+      label {
+        display: block;
+        margin: 8px 0 3px;
+        color: var(--mu);
+        font-size: 14px;
+      }
+      .b {
+        background: linear-gradient(90deg, #6d28d9, #be185d);
+        color: #fff;
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 18px;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+      }
+      .b.g {
+        background: linear-gradient(90deg, #15803d, #0e7490);
+      }
+      .b.o {
+        background: linear-gradient(90deg, #b45309, #be185d);
+      }
+      textarea.code,
+      pre {
+        background: var(--code);
+        color: var(--codet);
+        font:
+          14px/1.5 ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+        border-radius: 10px;
+        padding: 10px;
+        white-space: pre-wrap;
+        margin: 8px 0;
+      }
+      textarea.code {
+        min-height: 150px;
+        resize: vertical;
+      }
+      .out {
+        min-height: 34px;
+        color: #86efac;
+      }
+      .err {
+        color: var(--err);
+        min-height: 22px;
+      }
+      .mu {
+        color: var(--mu);
+      }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 6px 0;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid var(--br);
+        background: var(--card);
+        color: var(--tx);
+        font: inherit;
+        cursor: pointer;
+      }
+      .opt:hover {
+        border-color: var(--p1);
+      }
+      .opt.ok {
+        background: #15803d;
+        color: #fff;
+        border-color: #15803d;
+      }
+      .opt.no {
+        background: #b91c1c;
+        color: #fff;
+        border-color: #b91c1c;
+      }
+      .chat {
+        display: flex;
+        flex-direction: column;
+        height: min(480px, 70dvh);
+        padding: 0;
+        overflow: hidden;
+      }
+      .ch {
+        background: #0e7490;
+        color: #fff;
+        padding: 10px 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .av {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+      }
+      .msgs {
+        flex: 1;
+        overflow: auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--bg);
+      }
+      .m {
+        max-width: 80%;
+        padding: 8px 12px;
+        border-radius: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .m small {
+        display: block;
+        font-size: 11px;
+        opacity: 0.65;
+        margin-top: 2px;
+      }
+      .m.bot {
+        background: var(--card);
+        border: 2px solid var(--br);
+        border-bottom-left-radius: 4px;
+        align-self: flex-start;
+      }
+      .m.me {
+        background: var(--p1);
+        color: #fff;
+        border-bottom-right-radius: 4px;
+        align-self: flex-end;
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 6px 12px;
+        background: var(--bg);
+      }
+      .chip {
+        border: 2px solid var(--chip);
+        background: transparent;
+        color: var(--chip);
+        border-radius: 99px;
+        padding: 3px 12px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+      }
+      .cin {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-top: 2px solid var(--br);
+      }
+      .vid {
+        aspect-ratio: 16/9;
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+      }
+      a {
+        color: var(--link);
+        font-weight: 700;
+      }
+      main:focus { outline: none; }
+      nav :focus-visible { outline-color: #fff; }
+      .row { display: flex; gap: 8px; margin-bottom: 6px; }
+      body { padding-bottom: 84px; }
+      nav { border-radius: 0 0 22px 22px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+      .pill { background: rgba(255,255,255,.22); color:#fff; border-radius:99px; padding:4px 12px; font-size:14px; font-weight:700; margin-right:8px; }
+      .card { border-radius: 22px; box-shadow: 0 4px 14px rgba(124,58,237,.10); }
+      .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; background: var(--card); border-top: 2px solid var(--br); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); }
+      .tabbar button { flex: 1; background: none; border: 0; color: var(--mu); font: inherit; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 14px; cursor: pointer; }
+      .tabbar button span { font-size: 22px; }
+      .tabbar button.on { color: var(--p1); background: var(--bg); font-weight: 700; }
+      @media (min-width: 761px) { .tabbar { display: none; } body { padding-bottom: 0; } }
+      @media (max-width: 760px) { nav button.nv { display: none; } }
+      .topics { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .topic { border: 2px solid var(--br); background: var(--card); color: var(--tx); border-radius: 18px; padding: 16px 10px; font: inherit; cursor: pointer; text-align: center; }
+      .topic:hover { border-color: var(--p2); transform: translateY(-2px); }
+      .topic b { display: block; font-size: 30px; }
+      table.rk { width: 100%; border-collapse: collapse; }
+      table.rk td, table.rk th { padding: 9px 6px; text-align: left; border-bottom: 1px solid var(--br); }
+      table.rk tr.me { background: var(--bg); font-weight: 700; }
+      .bar { height: 12px; border-radius: 99px; background: var(--br); overflow: hidden; }
+      .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--p1), var(--p2)); }
+      .stat { text-align: center; } .stat b { display: block; font-size: 28px; color: var(--p1); }
+
+      select { font: inherit; color: var(--tx); background: var(--card); border: 2px solid var(--br); border-radius: 10px; padding: 9px; width: 100%; max-width: 100%; }
+      .b.t { background: var(--card); color: var(--tx); border: 2px solid var(--br); }
+      .b.t:hover { border-color: var(--p1); }
+      .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+      .explain { background: var(--bg); border-left: 4px solid var(--p4); border-radius: 10px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+      .explain[hidden] { display: none; }
+      .steps { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 6px; }
+      .stp { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; border: 2px solid var(--br); background: var(--card); color: var(--tx); border-radius: 99px; padding: 6px 14px 6px 8px; font: inherit; font-size: 14px; cursor: pointer; }
+      .stp span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--br); font-size: 12px; font-weight: 700; }
+      .stp.on { border-color: var(--p1); background: var(--p1); color: #fff; }
+      .stp.on span { background: #fff; color: var(--p1); }
+      .stp.ok span { background: transparent; }
+      .lab { background: var(--bg); border: 2px dashed var(--p4); border-radius: 16px; padding: 12px; margin: 10px 0; }
+      .lab h3 { margin: 0 0 4px; }
+      .lab3 { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+      .vboxes { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 10px 0; }
+      .vbox { border: 2px solid var(--p4); border-radius: 14px; padding: 10px; background: var(--card); display: flex; flex-direction: column; gap: 6px; }
+      .vbox.const { border-color: var(--p2); }
+      .vbox small { color: var(--mu); font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .vbox b { font-size: 18px; }
+      .vbox em { font: 700 20px ui-monospace, Menlo, Consolas, monospace; color: var(--p1); word-break: break-all; font-style: normal; }
+      .lchips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; margin: 8px 0; }
+      .lc { min-width: 40px; height: 40px; display: grid; place-items: center; padding: 0 8px; border-radius: 12px; background: linear-gradient(90deg, #6d28d9, #be185d); color: #fff; font-weight: 700; animation: pop 0.25s; }
+      @keyframes pop { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+      .fb { min-height: 24px; font-weight: 700; margin: 4px 0; }
+      .nav2 { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; }
+      .tw { overflow-x: auto; }
+      .filters { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 10px 0; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      "use strict";
+      const $ = (s) => document.querySelector(s),
+        esc = (s) =>
+          String(s).replace(
+            /[&<>"]/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+      let page = "home",
+        user = null,
+        tab = "login",
+        msg = "";
+      const store = {
+        get(k, d) {
+          try {
+            return JSON.parse(localStorage.getItem(k)) ?? d;
+          } catch (e) {
+            return d;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch (e) {}
+        },
+      };
+      const hex = (b) =>
+        [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+      async function hash(p, saltHex) {
+        const salt = Uint8Array.from(saltHex.match(/../g), (h) => parseInt(h, 16));
+        const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(p), "PBKDF2", false, ["deriveBits"]);
+        return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, k, 256));
+      }
+      // ===== Database layer: IndexedDB (users + activity tables). In-memory cache keeps the UI fast; every write goes to the database. =====
+      const TOPICS = { vars: "📦 Variables", cond: "🔀 If / Else", core: "🔁 Loops & Classes", arr: "📚 Arrays", func: "⚙️ Functions" };
+      const DB = {
+        c: { users: {}, acts: [] },
+        idb: null,
+        nid: 1,
+        get engine() { return this.idb ? "IndexedDB (code_academy)" : "localStorage (fallback)"; },
+        open() {
+          return new Promise((res) => {
+            try {
+              const r = indexedDB.open("code_academy", 1);
+              r.onupgradeneeded = () => {
+                const d = r.result;
+                d.createObjectStore("users", { keyPath: "u" });
+                d.createObjectStore("activity", { keyPath: "id" }).createIndex("u", "u");
+              };
+              r.onsuccess = () => { this.idb = r.result; res(true); };
+              r.onerror = () => res(false);
+              r.onblocked = () => res(false);
+            } catch (e) { res(false); }
+          });
+        },
+        all(s) {
+          return new Promise((res) => {
+            try {
+              const q = this.idb.transaction(s).objectStore(s).getAll();
+              q.onsuccess = () => res(q.result || []);
+              q.onerror = () => res([]);
+            } catch (e) { res([]); }
+          });
+        },
+        async init() {
+          const ok = await this.open();
+          if (ok) {
+            (await this.all("users")).forEach((r) => (this.c.users[r.u] = r));
+            this.c.acts = (await this.all("activity")).sort((a, b) => a.id - b.id);
+          } else {
+            const d = store.get("ca_db", { users: {}, acts: [] });
+            this.c.users = d.users || {};
+            this.c.acts = d.acts || [];
+          }
+          this.nid = this.c.acts.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+          this.migrate();
+          try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+        },
+        migrate() { // bring accounts / marks / chat from the older localStorage version into the database
+          const old = store.get("users", null);
+          if (!old || store.get("migrated_v4", false)) return;
+          for (const u in old) {
+            if (!has(this.c.users, u)) this.saveUser({ u, ...old[u] });
+            store.get("marks:" + u, []).forEach((m) => this.addRaw({ u, type: "quiz_done", d: { t: m.t, s: m.s, n: m.n }, at: m.at }));
+            store.get("chat:" + u, []).forEach((c) => this.addRaw({ u, type: "chat", d: { role: c.m ? "me" : "bot", text: c.t }, at: Date.now() }));
+          }
+          store.set("migrated_v4", true);
+        },
+        ls() { store.set("ca_db", { users: this.c.users, acts: this.c.acts.slice(-3000) }); },
+        put(s, v) {
+          if (!this.idb) return this.ls();
+          try { this.idb.transaction(s, "readwrite").objectStore(s).put(v); } catch (e) {}
+        },
+        saveUser(r) { this.c.users[r.u] = r; this.put("users", r); },
+        addRaw(r) { r.id = this.nid++; this.c.acts.push(r); this.put("activity", r); },
+        log(type, d = {}, u = user) { if (u) this.addRaw({ u, type, d, at: Date.now() }); },
+        list(u, type) { return this.c.acts.filter((r) => r.u === u && (!type || r.type === type)); },
+        clearUser(u) {
+          const ids = this.list(u).map((r) => r.id);
+          this.c.acts = this.c.acts.filter((r) => r.u !== u);
+          if (!this.idb) return this.ls();
+          try { const st = this.idb.transaction("activity", "readwrite").objectStore("activity"); ids.forEach((id) => st.delete(id)); } catch (e) {}
+        },
+        users() { return this.c.users; },
+        marks(u) { return this.list(u, "quiz_done").map((x) => ({ t: x.d.t, s: x.d.s, n: x.d.n, at: x.at })); },
+        add(t, sc, n) { this.log("quiz_done", { t, s: sc, n }); },
+        best(u) { const b = {}; this.marks(u).forEach((x) => { const p = Math.round((x.s / x.n) * 100); if (!(x.t in b) || p > b[x.t]) b[x.t] = p; }); return b; },
+        stats(u) { if (!u) return { pts: 0, games: 0, avg: 0, best: {} }; const b = this.best(u), v = Object.values(b), m = this.marks(u);
+          return { pts: v.reduce((a, c) => a + c, 0), games: m.length, avg: m.length ? Math.round(m.reduce((a, x) => a + (x.s / x.n) * 100, 0) / m.length) : 0, best: b }; },
+        rank() { return Object.keys(this.users()).map((u) => ({ u, ...this.stats(u) })).sort((a, b) => b.pts - a.pts || b.games - a.games); },
+      };
+      let lastPg = null;
+      function visit() { if (user && page !== lastPg) { lastPg = page; DB.log("page_view", { page }); } }
+      const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+      async function auth() {
+        const u = $("#un").value.trim().toLowerCase();
+        const p = $("#pw").value;
+        if (u.length < 3 || p.length < 4) {
+          msg = "Username needs 3+ and password 4+ characters.";
+          return render();
+        }
+        if (!window.crypto || !crypto.subtle) {
+          msg = "Secure login hashing is unavailable here. Open this page on localhost, HTTPS, or as a local file in a modern browser.";
+          return render();
+        }
+        try {
+          const users = DB.users();
+          if (tab === "signup") {
+            if (has(users, u)) {
+              msg = "This username is taken.";
+              return render();
+            }
+            const s = hex(crypto.getRandomValues(new Uint8Array(16)));
+            DB.saveUser({ u, s, h: await hash(p, s), j: Date.now() });
+            DB.log("signup", {}, u);
+          } else {
+            const r = has(users, u) ? users[u] : null;
+            if (!r || !r.s || r.h !== (await hash(p, r.s))) {
+              msg = "Wrong username or password. (Accounts from the older version are migrated automatically on this device.)";
+              return render();
+            }
+          }
+          const rec = DB.users()[u];
+          rec.l = Date.now();
+          DB.saveUser(rec);
+          user = u;
+          msg = "";
+          store.set("session", { user });
+          DB.log("login", {}, u);
+          go("about");
+        } catch (e) {
+          msg = "Could not complete login. Please try again.";
+          render();
+        }
+      }
+      function logout() {
+        DB.log("logout");
+        user = null;
+        chatUser = null;
+        lastPg = null;
+        page = "home";
+        store.set("session", {});
+        history.replaceState(null, "", location.pathname + location.search);
+        render();
+      }
+      const focusMain = () => {
+        const m = $("#main");
+        if (m) m.focus({ preventScroll: true });
+      };
+      function go(p) {
+        if (location.hash.slice(1) === p) {
+          page = p;
+          render();
+          scrollTo(0, 0);
+          focusMain();
+        } else location.hash = p; // the hashchange listener renders
+      }
+      let muted = store.get("muted", false),
+        AC = null;
+      function say(ok) {
+        if (muted) return;
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(ok ? "Correct" : "No");
+          u.lang = "en-US";
+          u.rate = 0.9;
+          speechSynthesis.speak(u);
+        } catch (e) {}
+        try {
+          AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+          if (AC.state === "suspended") AC.resume();
+          const o = AC.createOscillator(), g = AC.createGain();
+          o.connect(g);
+          g.connect(AC.destination);
+          o.frequency.value = ok ? 880 : 180;
+          g.gain.value = 0.1;
+          o.start();
+          o.stop(AC.currentTime + 0.25);
+        } catch (e) {}
+      }
+      const EX = {
+        loop1:
+          '// A for loop repeats code a fixed number of times\nfor (let i = 1; i <= 5; i++) {\n  console.log("Round " + i);\n}',
+        loop2:
+          '// A while loop repeats while a condition is true\nlet coins = 3;\nwhile (coins > 0) {\n  console.log("Coins left: " + coins);\n  coins--;\n}\nconsole.log("Empty!");',
+        cls: '// A class is a blueprint; objects are made from it\nclass Dog {\n  constructor(name) { this.name = name; }\n  bark() { console.log(this.name + " says Woof!"); }\n}\nconst rex = new Dog("Rex");\nconst mia = new Dog("Mia");\nrex.bark();\nmia.bark();',
+        cls2: '// A loop + a class together\nclass Student {\n  constructor(n, s) { this.n = n; this.s = s; }\n  show() { console.log(this.n + ": " + this.s + " points"); }\n}\nconst team = [new Student("Ali", 90), new Student("Noor", 85)];\nfor (const st of team) st.show();',
+      };
+      Object.assign(EX, {
+        var1: '// Variables store values\nlet score = 10;\nconst name = "Yahya";\nscore = score + 5;\nconsole.log(name + " has " + score + " points");',
+        fn1: '// A function is reusable code\nfunction add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));\nconsole.log(add(10, 20));',
+        arr1: '// An array is an ordered list\nconst fruits = ["apple", "date", "mango"];\nfruits.push("banana");\nfor (const f of fruits) console.log(f);\nconsole.log("Total: " + fruits.length);',
+        if1: '// if / else lets code choose\nconst mark = 72;\nif (mark >= 90) console.log("Excellent");\nelse if (mark >= 50) console.log("Pass");\nelse console.log("Try again");',
+      });
+      function wk() {
+        const L = [];
+        const c = { log: (...a) => { if (L.length < 500) L.push(a.map(String).join(" ")); } };
+        self.fetch = self.XMLHttpRequest = self.WebSocket = undefined;
+        onmessage = (e) => {
+          try {
+            new Function("console", e.data)(c);
+            postMessage({ ok: 1, out: L.join("\n") });
+          } catch (x) {
+            postMessage({ ok: 0, out: "Error: " + x.message });
+          }
+        };
+      }
+      let WURL = null;
+      function runCode(code) {
+        return new Promise((res) => {
+          let w;
+          try {
+            WURL = WURL || URL.createObjectURL(new Blob(["(" + wk + ")()"], { type: "text/javascript" }));
+            w = new Worker(WURL);
+          } catch (e) {
+            return res({ ok: 0, out: "Cannot run code in this browser: " + e.message });
+          }
+          const t = setTimeout(() => {
+            w.terminate();
+            res({ ok: 0, out: "⚠ Stopped: the code ran for more than 2 seconds (maybe an infinite loop). Make sure the loop condition ends!" });
+          }, 2000);
+          w.onmessage = (e) => { clearTimeout(t); w.terminate(); res(e.data); };
+          w.onerror = (e) => { clearTimeout(t); w.terminate(); res({ ok: 0, out: "Error: " + e.message }); };
+          w.postMessage(code);
+        });
+      }
+      async function runEx(id) {
+        const o = $("#o" + id), code = $("#" + id).value;
+        o.style.color = "#86efac";
+        o.textContent = "Running…";
+        const r = await runCode(code);
+        if (!$("#o" + id)) return;
+        o.style.color = r.ok ? "#86efac" : "#fca5a5";
+        o.textContent = r.ok ? r.out || "(no output)" : r.out;
+        DB.log("code_run", { id, ok: !!r.ok, out: String(r.out).slice(0, 300), code: code.slice(0, 1500) });
+      }
+      function resetEx(id) { $("#" + id).value = EX[id]; $("#o" + id).textContent = ""; const f = $("#f" + id); if (f) f.textContent = ""; DB.log("code_reset", { id }); }
+      function clearEx(id) { $("#o" + id).textContent = ""; DB.log("code_clear", { id }); }
+      async function copyEx(id) {
+        const o = $("#o" + id), t = $("#" + id);
+        o.style.color = "#86efac";
+        try { await navigator.clipboard.writeText(t.value); o.textContent = "📋 Code copied!"; }
+        catch (e) { t.select(); try { document.execCommand("copy"); } catch (x) {} o.textContent = "📋 Code selected — press Ctrl+C to copy."; }
+        DB.log("code_copy", { id });
+      }
+      function expl(id) { const x = $("#x" + id); x.hidden = !x.hidden; if (!x.hidden) DB.log("explain", { id }); }
+      const ex = (id) =>
+        `<textarea class="code" id="${id}" spellcheck="false" aria-label="Code editor" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();runEx('${id}')}">${esc(EX[id])}</textarea>` +
+        `<div class="tools"><button class="b g" onclick="runEx('${id}')">▶ Run</button><button class="b o" onclick="resetEx('${id}')">↺ Reset</button><button class="b t" onclick="clearEx('${id}')">🧹 Clear</button><button class="b t" onclick="copyEx('${id}')">📋 Copy</button><button class="b t" onclick="expl('${id}')">💡 Explain</button></div>` +
+        `<div class="explain" id="x${id}" hidden>${EXP[id]}</div><pre class="out" id="o${id}" role="status" aria-live="polite"></pre><p class="mu" style="font-size:12px;margin:0">Tip: press Ctrl + Enter to run.</p>`;
+
+      // ----- explanations shown by the "Explain" button -----
+      const EXP = {
+        var1: "<b>let score = 10</b> creates a box called <i>score</i> holding 10. <b>const name</b> is a box that can never be changed. <b>score = score + 5</b> reads the old value (10), adds 5 and stores 15 back in the same box.",
+        if1: "The computer checks each condition from top to bottom and runs only the <b>first</b> block whose condition is true. Here mark is 72, so <code>mark &gt;= 90</code> is false, <code>mark &gt;= 50</code> is true → prints “Pass”. Try changing mark!",
+        loop1: "<b>let i = 1</b> is the start, <b>i &lt;= 5</b> is the condition checked before every round, <b>i++</b> adds 1 after every round. The body runs for i = 1, 2, 3, 4, 5 → five rounds.",
+        loop2: "A <b>while</b> loop only has a condition. Each round prints the coins and then <b>coins--</b> removes one. When coins reaches 0 the condition is false and the loop stops. Forgetting coins-- would make an infinite loop!",
+        arr1: "An array keeps items in order, starting at index 0. <b>push</b> adds to the end. <b>for…of</b> visits each item one by one, and <b>length</b> tells you how many items there are.",
+        fn1: "<b>function add(a, b)</b> defines a reusable recipe with two inputs. <b>return</b> sends the answer back. Each call <code>add(2, 3)</code> runs the same code with different inputs.",
+        cls: "The <b>class</b> is the blueprint. <b>constructor</b> runs when you write <code>new Dog(…)</code> and stores the name. <b>bark()</b> is a method every dog can use. rex and mia are two separate objects made from one class.",
+        cls2: "Here a class and a loop work together: the array <b>team</b> holds two Student objects, and the <b>for…of</b> loop calls <code>show()</code> on each one.",
+      };
+      Object.assign(EX, {
+        ch0: 'const price = 5;\nlet qty = 3;\n// Add 2 more items to qty, then print the total price (price * qty)\n',
+        ch1: 'function grade(mark) {\n  // return "Pass" if mark is 50 or more, otherwise "Fail"\n}',
+        ch2: 'function sumTo(n) {\n  let total = 0;\n  // use a loop to add 1 + 2 + ... + n\n  return total;\n}',
+        ch3: 'function biggest(list) {\n  let max = list[0];\n  // loop over the list and keep the biggest number\n  return max;\n}',
+        ch4: 'function isEven(n) {\n  // return true if n is even, otherwise false\n}',
+        ch5: 'class Rectangle {\n  constructor(w, h) {\n    // save w and h on this\n  }\n  area() {\n    // return width * height\n  }\n}',
+      });
+      const CH = [
+        { q: "Add 2 more items to <code>qty</code> (use <code>let</code>’s power to change it!) and print the total price.", test: "", exp: "25", hint: "qty = qty + 2; then console.log(price * qty).", sol: 'const price = 5;\nlet qty = 3;\nqty = qty + 2;\nconsole.log(price * qty);' },
+        { q: "Finish <code>grade(mark)</code> so it returns <b>\"Pass\"</b> when mark ≥ 50 and <b>\"Fail\"</b> otherwise.", test: "console.log(grade(70), grade(30), grade(50));", exp: "Pass Fail Pass", hint: 'if (mark >= 50) { return "Pass"; } return "Fail";', sol: 'function grade(mark) {\n  if (mark >= 50) return "Pass";\n  return "Fail";\n}' },
+        { q: "Finish <code>sumTo(n)</code> so it returns 1 + 2 + … + n using a <b>for</b> loop.", test: "console.log(sumTo(5), sumTo(10));", exp: "15 55", hint: "for (let i = 1; i <= n; i++) { total = total + i; }", sol: 'function sumTo(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) {\n    total = total + i;\n  }\n  return total;\n}' },
+        { q: "Finish <code>biggest(list)</code> so it returns the largest number in the array.", test: "console.log(biggest([3, 9, 4]), biggest([-2, -8]));", exp: "9 -2", hint: "Loop with for…of and use if (item > max) { max = item; }", sol: 'function biggest(list) {\n  let max = list[0];\n  for (const item of list) {\n    if (item > max) max = item;\n  }\n  return max;\n}' },
+        { q: "Write <code>isEven(n)</code> that returns <b>true</b> for even numbers and <b>false</b> for odd numbers.", test: "console.log(isEven(4), isEven(7));", exp: "true false", hint: "A number is even when n % 2 === 0. You can return that comparison directly.", sol: 'function isEven(n) {\n  return n % 2 === 0;\n}' },
+        { q: "Finish the <code>Rectangle</code> class: the constructor saves <code>w</code> and <code>h</code>, and <code>area()</code> returns width × height.", test: "console.log(new Rectangle(3, 4).area(), new Rectangle(5, 5).area());", exp: "12 25", hint: "this.w = w; this.h = h; and then return this.w * this.h;", sol: 'class Rectangle {\n  constructor(w, h) {\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}' },
+      ];
+      // Order: variables first, then conditions, loops, arrays, functions, classes
+      const LES = [
+        { i: "📦", t: "Variables", lab: "var", p: "Every program starts here. A <b>variable</b> is a labeled box that holds a value. Use <code>let</code> when the value can change and <code>const</code> when it must stay the same.", ex: [["var1", "Variables in action"]] },
+        { i: "🔀", t: "If / Else", p: "Conditions let your program <b>make decisions</b>. The code inside runs only when the condition is true.", ex: [["if1", "Choosing with if / else"]] },
+        { i: "🔁", t: "Loops", lab: "loop", p: "A <b>loop</b> repeats instructions. Instead of writing the same line 100 times, tell the computer how many times to repeat. Loops use variables (like <code>i</code>) and conditions, which is why we learned them first.", ex: [["loop1", "For loop"], ["loop2", "While loop"]] },
+        { i: "📚", t: "Arrays", p: "An <b>array</b> is an ordered list of values. Loops are perfect for walking through arrays.", ex: [["arr1", "Arrays + loops"]] },
+        { i: "⚙️", t: "Functions", p: "A <b>function</b> is a reusable block: inputs go in, a result comes out.", ex: [["fn1", "Your first function"]] },
+        { i: "🏗️", t: "Classes", p: "A <b>class</b> is a blueprint. An <b>object</b> is something built from it, with its own data (properties) and actions (methods).", ex: [["cls", "Dog class"], ["cls2", "Loops + classes"]] },
+      ];
+      let les = 0;
+      const lesDoneSet = () => new Set(DB.list(user, "lesson_done").map((x) => x.d.i));
+      function lesGo(i) { les = i; DB.log("lesson_open", { i, t: LES[i].t }); render(); scrollTo(0, 0); }
+      function lesDone() {
+        if (!lesDoneSet().has(les)) DB.log("lesson_done", { i: les, t: LES[les].t });
+        say(true);
+        render();
+      }
+      async function chk(i) {
+        const id = "ch" + i, code = $("#" + id).value, o = $("#o" + id), f = $("#f" + id);
+        o.textContent = "";
+        f.style.color = "var(--mu)";
+        f.textContent = "Checking…";
+        const r = await runCode(code + "\n" + CH[i].test);
+        if (!$("#" + id)) return;
+        const got = r.ok ? String(r.out).trim() : r.out, ok = !!r.ok && got === CH[i].exp;
+        if (ok) { say(true); f.style.color = "#15803d"; f.textContent = "🎉 Correct! Output: " + got + ". Now press “Mark complete” below."; }
+        else { f.style.color = "var(--err)"; f.textContent = r.ok ? "❌ Not yet. Expected “" + CH[i].exp + "” but got “" + got + "”. Try the hint!" : "❌ " + r.out; }
+        DB.log("challenge", { i, ok, out: String(got).slice(0, 200), code: code.slice(0, 1500) });
+      }
+      function chHint(i) { const f = $("#fch" + i); f.style.color = "var(--mu)"; f.textContent = "🔎 Hint: " + CH[i].hint; DB.log("hint", { i }); }
+      function chSol(i) { $("#ch" + i).value = CH[i].sol; $("#fch" + i).textContent = "👀 Solution loaded. Press Run or Check to see it work."; DB.log("solution", { i }); }
+      const chal = (i) =>
+        '<div class="card c5"><h2>🎯 Challenge</h2><p>' + CH[i].q + '</p><textarea class="code" id="ch' + i + '" spellcheck="false" aria-label="Challenge code editor">' + esc(EX["ch" + i]) + '</textarea>' +
+        '<div class="tools"><button class="b g" onclick="runEx(\'ch' + i + '\')">▶ Run</button><button class="b" onclick="chk(' + i + ')">✔ Check my answer</button><button class="b t" onclick="chHint(' + i + ')">🔎 Hint</button><button class="b t" onclick="chSol(' + i + ')">👀 Solution</button><button class="b o" onclick="resetEx(\'ch' + i + '\')">↺ Reset</button></div>' +
+        '<p class="fb" id="fch' + i + '" role="status" aria-live="polite"></p><pre class="out" id="och' + i + '" role="status" aria-live="polite"></pre></div>';
+
+      // ----- Variable lab -----
+      let VL = [{ n: "score", v: "10", k: "let" }, { n: "name", v: "Yahya", k: "const" }];
+      const vlHTML = () => VL.map((x, i) => '<div class="vbox ' + x.k + '"><small>' + x.k + '</small><b>' + esc(x.n) + '</b><em>' + esc(x.v) + '</em><input id="vv' + i + '" placeholder="new value" autocomplete="off" aria-label="New value for ' + esc(x.n) + '"><button class="b t" onclick="vlSet(' + i + ')">Change value</button></div>').join("");
+      const varLab = () =>
+        '<div class="lab"><h3>🧪 Variable lab — build your own boxes</h3><p class="mu" style="margin:0">Create a variable, then try to change it. Notice what happens with <code>const</code>.</p><div class="lab3"><div><label for="vn">Name</label><input id="vn" placeholder="score" autocomplete="off"></div><div><label for="vval">Value</label><input id="vval" placeholder="10" autocomplete="off"></div><div><label for="vk">Keyword</label><select id="vk"><option>let</option><option>const</option></select></div></div>' +
+        '<div class="tools"><button class="b g" onclick="vlAdd()">➕ Create variable</button><button class="b o" onclick="VL=[];$(\'#vl\').innerHTML=\'\';$(\'#vlm\').textContent=\'Cleared.\'">🧹 Remove all</button></div><div class="vboxes" id="vl">' + vlHTML() + '</div><p class="fb" id="vlm" role="status" aria-live="polite"></p></div>';
+      function vlAdd() {
+        const n = $("#vn").value.trim(), v = $("#vval").value, k = $("#vk").value, m = $("#vlm");
+        if (!/^[A-Za-z_$][\w$]*$/.test(n)) { m.textContent = "❌ A name must start with a letter, _ or $ and have no spaces."; return; }
+        if (VL.some((x) => x.n === n)) { m.textContent = "❌ SyntaxError: '" + n + "' has already been declared."; return; }
+        if (VL.length >= 12) { m.textContent = "That is enough boxes! Remove some first."; return; }
+        VL.push({ n, v, k });
+        $("#vl").innerHTML = vlHTML();
+        $("#vn").value = ""; $("#vval").value = "";
+        m.textContent = "✅ " + k + " " + n + " = " + v + ";";
+        DB.log("var_lab", { op: "create", n, k, v: v.slice(0, 50) });
+      }
+      function vlSet(i) {
+        const x = VL[i], v = $("#vv" + i).value, m = $("#vlm");
+        if (x.k === "const") { m.textContent = "❌ TypeError: Assignment to constant variable. Use let if the value must change."; DB.log("var_lab", { op: "const-error", n: x.n }); return; }
+        x.v = v;
+        $("#vl").innerHTML = vlHTML();
+        m.textContent = "✅ " + x.n + " = " + v + ";";
+        DB.log("var_lab", { op: "change", n: x.n, v: v.slice(0, 50) });
+      }
+
+      // ----- Loop lab -----
+      let LT = null;
+      const loopLab = () =>
+        '<div class="lab"><h3>🧪 Loop lab — watch a loop run</h3><div class="lab3"><div><label for="ls">Start</label><input id="ls" type="number" value="1"></div><div><label for="le">Stop at</label><input id="le" type="number" value="5"></div><div><label for="lp">Step</label><input id="lp" type="number" value="1"></div></div>' +
+        '<p><code id="lcode">for (let i = 1; i &lt;= 5; i += 1) { … }</code></p><div class="tools"><button class="b g" onclick="loopPlay()">▶ Play loop</button><button class="b o" onclick="clearInterval(LT);$(\'#lchips\').innerHTML=\'\';$(\'#lst\').textContent=\'\'">⏹ Stop &amp; clear</button></div><div class="lchips" id="lchips" aria-hidden="true"></div><p class="fb" id="lst" role="status" aria-live="polite"></p></div>';
+      function loopPlay() {
+        clearInterval(LT);
+        const s = parseFloat($("#ls").value), e = parseFloat($("#le").value), st = parseFloat($("#lp").value), o = $("#lchips"), m = $("#lst");
+        o.innerHTML = "";
+        if ([s, e, st].some(isNaN) || st <= 0) { m.textContent = "❌ Start, Stop and Step must be numbers, and Step must be above 0."; return; }
+        $("#lcode").textContent = "for (let i = " + s + "; i <= " + e + "; i += " + st + ") { … }";
+        const vals = [];
+        for (let i = s; i <= e && vals.length < 40; i += st) vals.push(Math.round(i * 1000) / 1000);
+        DB.log("loop_lab", { s, e, st, n: vals.length });
+        if (!vals.length) { m.textContent = "The body ran 0 times: the condition was false from the start."; return; }
+        let k = 0;
+        LT = setInterval(() => {
+          if (!$("#lchips")) { clearInterval(LT); return; }
+          o.insertAdjacentHTML("beforeend", '<span class="lc">' + vals[k] + "</span>");
+          k++;
+          m.textContent = "Round " + k + " of " + vals.length;
+          if (k >= vals.length) { clearInterval(LT); m.textContent = "Done! The loop body ran " + vals.length + " time(s)" + (vals.length === 40 ? " (showing max 40)" : "") + "."; }
+        }, 350);
+      }
+            const QCORE = [
+        [
+          "What does this print?\nfor (let i=0;i<3;i++) console.log(i)",
+          ["0 1 2", "1 2 3", "0 1 2 3"],
+          0,
+        ],
+        ["Which loop runs while a condition is true?", ["for…of", "while", "switch"], 1],
+        [
+          "Which method sets up a new object’s starting values?",
+          ["constructor", "destroy", "print"],
+          0,
+        ],
+        ["A class is like a…", ["finished house", "blueprint", "paintbrush"], 1],
+        ["How many times does this run?\nfor (let i=1;i<=4;i++) {}", ["3", "4", "5"], 1],
+        ["Which keyword creates an object from a class?", ["make", "new", "create"], 1],
+        ["What does i++ do?", ["Adds 1 to i", "Removes i", "Doubles i"], 0],
+        ["An object’s function is called a…", ["method", "loop", "variable"], 0],
+      ];
+      const QT = {
+        core: QCORE,
+        vars: [
+          ["Which keyword declares a value that never changes?", ["const", "let", "loop"], 0],
+          ["What is a variable?", ["A labeled box that stores a value", "A kind of loop", "A bug"], 0],
+          ["Which one is a string?", ['"hello"', "42", "true"], 0],
+          ["What does typeof 5 return?", ['"number"', '"string"', '"boolean"'], 0],
+          ["let x = 2; x = x + 3; What is x?", ["5", "2", "23"], 0],
+        ],
+        func: [
+          ["Which keyword defines a function?", ["function", "loop", "make"], 0],
+          ["What does return do?", ["Sends a result back", "Repeats code", "Deletes the function"], 0],
+          ["If add returns a+b, what is add(2,3)?", ["5", "23", "add"], 0],
+          ["The inputs of a function are called…", ["parameters", "bugs", "classes"], 0],
+          ["Why do we use functions?", ["To reuse code", "To slow code down", "To hide errors"], 0],
+        ],
+        arr: [
+          ["What is the index of the first item?", ["0", "1", "-1"], 0],
+          ["const n=[4,8,15]; what is n.length?", ["3", "2", "15"], 0],
+          ["Which method adds an item to the end?", ["push", "pop", "shift"], 0],
+          ["const n=[4,8,15]; what is n[1]?", ["8", "4", "15"], 0],
+          ["Which loop walks every item easily?", ["for…of", "if", "const"], 0],
+        ],
+        cond: [
+          ["Which runs when the if condition is false?", ["else", "while", "class"], 0],
+          ["What does === do?", ["Compares value and type", "Assigns a value", "Adds numbers"], 0],
+          ["Which means AND in JavaScript?", ["&&", "||", "!"], 0],
+          ["Which means OR in JavaScript?", ["||", "&&", "=="], 0],
+          ["if (5 > 3) { ... } — does the code inside run?", ["Yes", "No", "Only once at night"], 0],
+        ],
+      };
+      let gt = null, Q = QCORE.map((q) => [q[0], q[1].slice(), q[2]]);
+      function start(k) { gt = k; DB.log("quiz_start", { topic: k }); Q = QT[k].map((q) => [q[0], q[1].slice(), q[2]]); shuf(); qi = 0; score = 0; locked = false; render(); }
+      function shuf() {
+        Q.forEach((q) => {
+          const c = q[1][q[2]], a = q[1].slice();
+          for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+          }
+          q[1] = a;
+          q[2] = a.indexOf(c);
+        });
+      }
+      shuf();
+      let qi = 0,
+        score = 0,
+        locked = false;
+      function ans(i) {
+        if (locked) return;
+        locked = true;
+        const ok = i === Q[qi][2];
+        if (ok) score++;
+        DB.log("quiz_answer", { topic: gt, q: Q[qi][0], ok });
+        say(ok);
+        const bs = document.querySelectorAll(".opt");
+        bs[Q[qi][2]].classList.add("ok");
+        if (!ok) bs[i].classList.add("no");
+        $("#fb").innerHTML = ok
+          ? "✅ <b>Correct!</b>"
+          : "❌ <b>No!</b> The right answer is highlighted.";
+        $("#nx").style.display = "inline-block";
+      }
+      function nxt() {
+        qi++;
+        locked = false;
+        if (qi >= Q.length) {
+          qi = Q.length;
+          DB.add(gt, score, Q.length);
+        }
+        render();
+      }
+      function gameV() {
+        if (!gt)
+          return '<div class="card c3"><h2>🎮 Choose a topic</h2><p class="mu">Your best mark per topic counts for the ranking.</p><div class="topics">' +
+            Object.keys(TOPICS).map((k) => { const b = DB.best(user)[k]; return '<button class="topic" onclick="start(\'' + k + '\')"><b>' + TOPICS[k].split(" ")[0] + '</b>' + esc(TOPICS[k].slice(3)) + '<br><small class="mu">' + (b === undefined ? "Not played" : "Best " + b + "%") + '</small></button>'; }).join("") + "</div></div>";
+        if (qi >= Q.length) {
+          const pc = Math.round((score / Q.length) * 100);
+          return '<div class="card c3"><h2>🏆 ' + esc(TOPICS[gt]) + ' — done!</h2><p style="font-size:22px">Your mark: <b>' + score + "/" + Q.length + "</b> (" + pc + "%) " +
+            (pc >= 75 ? "— Amazing! 🎉" : "— Keep practicing! 💪") + '</p><button class="b" onclick="start(gt)">Play again</button> <button class="b o" onclick="gt=null;render()">Other topics</button> <button class="b g" onclick="go(\'ranking\')">🏅 Ranking</button></div>';
+        }
+        const q = Q[qi];
+        return '<div class="card c3"><div class="mu">' + esc(TOPICS[gt]) + " · Question " + (qi + 1) + " of " + Q.length + " · Score " + score + '</div><h2 style="white-space:pre-wrap">' + esc(q[0]) + "</h2>" +
+          q[1].map((o, i) => '<button class="opt" onclick="ans(' + i + ')">' + String.fromCharCode(65 + i) + ") " + esc(o) + "</button>").join("") +
+          '<p id="fb" role="status" aria-live="polite" style="min-height:26px"></p><button class="b" id="nx" style="display:none" onclick="nxt()">' + (qi === Q.length - 1 ? "Finish" : "Next ➜") +
+          '</button><p class="mu">🔊 Turn your sound on: you will hear “Correct” or “No”.</p></div>';
+      }
+      const KB = [
+        [
+          /\b(loops?|for|while|repeat\w*|iterat\w*)\b/,
+          'A loop repeats code so you don’t write it many times.\n\nfor (let i=1;i<=3;i++){\n  console.log(i);\n}\n\nUse "for" when you know how many times, and "while" when you repeat until something changes.',
+        ],
+        [
+          /\b(class(es)?|objects?|oop|constructors?|instances?|methods?)\b/,
+          'A class is a blueprint, and an object is a thing built from it.\n\nclass Cat{\n  constructor(n){this.name=n}\n  meow(){console.log(this.name+" meows")}\n}\nnew Cat("Mimi").meow();',
+        ],
+        [
+          /\b(variables?|let|const|var)\b/,
+          "A variable is a labeled box that stores a value. Use let for values that change and const for values that stay the same.",
+        ],
+        [
+          /\bfunctions?\b/,
+          "A function is a reusable block of code: function add(a,b){ return a+b; } — you give it inputs and it returns a result.",
+        ],
+        [
+          /\b(arrays?|lists?)\b/,
+          "An array is an ordered list: const nums=[4,8,15]; nums[0] is 4, and nums.length is 3. Loops are perfect for walking through arrays.",
+        ],
+        [
+          /\b(if|else|conditions?)\b/,
+          'if/else lets code choose: if (score>=50) { console.log("Pass") } else { console.log("Try again") }',
+        ],
+        [
+          /\b(bugs?|errors?|debug\w*|not work\w*)\b/,
+          "Debugging tips: 1) read the error message, 2) use console.log to print values, 3) test small pieces, 4) check spelling and brackets.",
+        ],
+        [
+          /\b(start\w*|begin\w*|learn\w*|first language|best language)\b/,
+          "Great way to start: pick one language (Python or JavaScript), learn variables, if, loops, functions and classes, then build tiny projects like a quiz game!",
+        ],
+        [
+          /\b(python|javascript|java|languages?)\b/,
+          "Python is clean and great for beginners; JavaScript runs in every browser. The ideas (loops, classes) are the same in both.",
+        ],
+        [
+          /\b(programming|code|coding)\b/,
+          "Programming is writing step-by-step instructions that a computer can follow. Computers are fast but need very clear instructions!",
+        ],
+        [
+          /\binherit\w*\b/,
+          "Inheritance lets a class reuse another: class Puppy extends Dog {} — Puppy gets everything Dog has, and can add more.",
+        ],
+        [
+          /\b(hello|hi|hey|salam)\b|مرحبا/,
+          "Hi there! 👋 Ask me about loops, classes, or programming in general.",
+        ],
+      ];
+      let chat = [],
+        chatUser = null;
+      const tm = () =>
+        new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      function reply(q) {
+        const k = KB.find((x) => x[0].test(q.toLowerCase()));
+        return k
+          ? k[1]
+          : "Good question! Try asking about loops, classes, variables, functions, arrays, or debugging. 🙂";
+      }
+      function send(t) {
+        const inp = $("#ci"), typed = t === undefined, u = user;
+        t = (typed ? (inp ? inp.value : "") : t).trim();
+        if (!t) return;
+        if (typed) inp.value = "";
+        const save = () => {};
+        chat.push({ m: 1, t, at: tm() });
+        DB.log("chat", { role: "me", text: t }, u);
+        save();
+        render();
+        setTimeout(() => {
+          if (user !== u) return;
+          { const r = reply(t); chat.push({ m: 0, t: r, at: tm() }); DB.log("chat", { role: "bot", text: r }, u); }
+          save();
+          if (page === "chat") render();
+        }, 500);
+      }
+      function chatV() {
+        if (chatUser !== user) {
+          chat = DB.list(user, "chat").slice(-40).map((x) => ({ m: x.d.role === "me" ? 1 : 0, t: x.d.text, at: new Date(x.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }));
+          chatUser = user;
+        }
+        if (!chat.length)
+          chat = [
+            {
+              m: 0,
+              t:
+                "Hi" +
+                (user ? " " + user : "") +
+                "! I’m Code Buddy 🤖. Ask me about loops, classes or programming.",
+              at: tm(),
+            },
+          ];
+        return (
+          '<div class="card c4 chat"><div class="ch"><div class="av">🤖</div><div><b>Code Buddy</b><br><small>● online</small></div></div><div class="msgs" id="ms" role="log" aria-live="polite" aria-relevant="additions text">' +
+          chat
+            .map(
+              (x) =>
+                '<div class="m ' +
+                (x.m ? "me" : "bot") +
+                '">' +
+                esc(x.t) +
+                "<small>" +
+                x.at +
+                "</small></div>",
+            )
+            .join("") +
+          '</div><div class="chips">' +
+          ["What is a loop?", "What is a class?", "How do I start?", "Debug tips"]
+            .map(
+              (c) =>
+                '<button class="chip" onclick="send(\'' + c + "')\">" + c + "</button>",
+            )
+            .join("") +
+          '</div><div class="cin"><input id="ci" aria-label="Type a message" placeholder="Type a message…" onkeydown="if(event.key===\'Enter\')send()"><button class="b" onclick="send()">Send</button></div></div>'
+        );
+      }
+      const homeV = () =>
+        '<div class="hero"><div><h1>Code Academy</h1><p style="font-size:18px">Learn <b style="color:var(--p3)">variables</b>, <b style="color:var(--p2)">loops</b> and <b style="color:var(--p1)">classes</b> with examples, a game, videos and a friendly chat buddy.</p><div class="card c1"><div class="row"><button class="b ' +
+        (tab === "login" ? "" : "o") +
+        "\" onclick=\"tab='login';msg='';render()\">Login</button> <button class=\"b " +
+        (tab === "signup" ? "" : "o") +
+        '" onclick="tab=\'signup\';msg=\'\';render()">Sign up</button></div><form onsubmit="event.preventDefault();auth()" novalidate><label for="un">Username</label><input id="un" name="username" autocomplete="username" minlength="3" required aria-label="Username"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="' + (tab === "login" ? "current-password" : "new-password") + '" minlength="4" required aria-label="Password"><p class="err" role="status" aria-live="polite">' +
+        esc(msg) +
+        '</p><p class="mu" style="font-size:12px">Demo mode: accounts are stored only in this browser and are not suitable for real users.</p><button class="b" type="submit" style="width:100%">' +
+        (tab === "login" ? "Login" : "Create account") +
+        " ➜</button></form></div></div>" +
+        '<svg viewBox="0 0 400 320" role="img" aria-label="Laptop showing code"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect x="20" y="10" width="360" height="230" rx="20" fill="url(#g)"/><rect x="45" y="35" width="310" height="180" rx="10" fill="#1e1b3a"/><circle cx="62" cy="50" r="5" fill="#ef4444"/><circle cx="80" cy="50" r="5" fill="#f59e0b"/><circle cx="98" cy="50" r="5" fill="#22c55e"/><g font-family="monospace" font-size="15"><text x="62" y="85" fill="#f472b6">for</text><text x="92" y="85" fill="#e9d5ff">(i = 0; i &lt; 5; i++) {</text><text x="82" y="112" fill="#67e8f9">console.log(i);</text><text x="62" y="139" fill="#e9d5ff">}</text><text x="62" y="170" fill="#fbbf24">class</text><text x="112" y="170" fill="#86efac">Robot {…}</text></g><path d="M0 255h400l-30 40a20 20 0 0 1-16 8H46a20 20 0 0 1-16-8z" fill="#f59e0b"/><text x="330" y="60" font-size="34">⭐</text><text x="320" y="200" font-size="30">🚀</text></svg></div>';
+      const aboutV = () =>
+        '<div class="card c2"><h1>👋 About me</h1><p style="font-size:20px">My name is <b>Yahya Zakaria Al-Nabhani</b>.</p><div class="grid"><div class="card c1"><h2>🎂 Age</h2>I am 23 years old.</div><div class="card c4"><h2>🎓 Study</h2>I study at the <b>Middle East College</b>.</div><div class="card c3"><h2>🎯 Goal</h2>To help students enjoy programming.</div></div><button class="b" onclick="go(\'learn\')">Start learning ➜</button></div>';
+      const learnV = () => {
+        const L = LES[les], done = lesDoneSet(), n = done.size, last = les === LES.length - 1;
+        return '<div class="card c1"><h1>📚 Lessons</h1><p class="mu">Start with variables and build up to loops and classes. <b>' + n + " of " + LES.length + ' lessons completed.</b></p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + LES.length + '" aria-valuenow="' + n + '"><i style="width:' + Math.round((n / LES.length) * 100) + '%"></i></div>' +
+          '<div class="steps" role="group" aria-label="Lessons">' +
+          LES.map((x, i) => '<button class="stp' + (i === les ? " on" : "") + (done.has(i) ? " ok" : "") + '"' + (i === les ? ' aria-current="step"' : "") + ' onclick="lesGo(' + i + ')"><span>' + (done.has(i) ? "✅" : i + 1) + "</span>" + x.t + "</button>").join("") + "</div></div>" +
+          '<div class="card c' + ((les % 5) + 1) + '"><h2>' + L.i + " Lesson " + (les + 1) + ": " + L.t + "</h2><p>" + L.p + "</p>" +
+          (L.lab === "var" ? varLab() : L.lab === "loop" ? loopLab() : "") +
+          L.ex.map((e) => "<h3>" + e[1] + "</h3>" + ex(e[0])).join("") + '<p class="mu">Edit the code and press Run to experiment!</p></div>' +
+          chal(les) +
+          '<div class="nav2"><button class="b o" ' + (les === 0 ? "disabled" : "") + ' onclick="lesGo(' + (les - 1) + ')">⬅ Previous</button><button class="b g" onclick="lesDone()">' + (done.has(les) ? "✅ Completed (again)" : "✅ Mark complete") + "</button>" +
+          (last ? '<button class="b" onclick="go(\'game\')">🎮 Test yourself ➜</button>' : '<button class="b" onclick="lesGo(' + (les + 1) + ')">Next ➜</button>') + "</div>" +
+          '<div class="row"><button class="b o" onclick="go(\'story\')">📖 Story</button> <button class="b o" onclick="go(\'videos\')">🎬 Videos</button> <button class="b o" onclick="go(\'about\')">👤 About</button></div>';
+      };
+      const storyV = () =>
+        '<div class="card c5"><h1>📖 Layla and the Cookie Robot</h1><p>In the village of Bytetown lived a young coder named Layla. Her grandmother’s bakery had a problem: hundreds of cookies to bake and only two hands.</p><p>Layla decided to build a helper. First she drew a <b>blueprint</b>: every robot would have a <i>name</i>, a <i>flavor</i>, and an action called <i>bake()</i>. In programming, that blueprint is called a <b>class</b>.</p><pre>class CookieRobot {\n  constructor(name, flavor) {\n    this.name = name;\n    this.flavor = flavor;\n  }\n  bake() { console.log(this.name + " baked a " + this.flavor + " cookie!"); }\n}</pre><p>From the blueprint she built a real robot — an <b>object</b> — named Choco: <code>const choco = new CookieRobot("Choco", "chocolate")</code>. Then she built another, Dateo, who baked date cookies, a favorite in Oman. Same blueprint, different robots!</p><p>But Choco baked only one cookie at a time. “I don’t want to press the button a hundred times,” sighed Layla. Then she remembered the magic of <b>loops</b>:</p><pre>for (let i = 1; i <= 100; i++) {\n  choco.bake();\n}</pre><p>“Repeat this one hundred times!” she told the computer, and the robot baked all morning while Layla drank tea. When the oven had to stay on <i>until</i> the tray was full, she used a <b>while</b> loop.</p><p>By sunset, Bytetown smelled wonderful. Layla learned two big ideas: <b>classes</b> let you create many things from one plan, and <b>loops</b> let you repeat work without effort. Together they can build almost anything. 🍪✨</p></div>';
+      const VIDS = [
+        ["ECduJk00mUU", "While loops (Python)", "loops"],
+        ["ZDa-Z5JzLYM", "Classes and Instances (Python OOP)", "classes"],
+        ["RSl87lqOXDE", "Inheritance – Creating Subclasses", "inheritance"],
+      ];
+      const videoV = () =>
+        '<h1>🎬 Learn with videos</h1><p class="mu">Note: the videos use Python while the lessons use JavaScript. The ideas are the same.</p><div class="grid">' +
+        VIDS.map(
+          (v, i) =>
+            '<div class="card c' +
+            (i + 1) +
+            '"><h3>' +
+            v[1] +
+            '</h3><iframe class="vid" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' +
+            v[0] +
+            '" title="' +
+            esc(v[1]) +
+            '" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=' +
+            v[0] +
+            '" target="_blank" rel="noopener">Open on YouTube ↗</a></p></div>',
+        ).join("") +
+        '</div><p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=programming+loops+for+beginners">More loops videos ↗</a> · <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=programming+classes+for+beginners">More classes videos ↗</a></p>';
+      const dt = (t) => (t ? new Date(t).toLocaleDateString() : "—");
+      function profileV() {
+        const u = DB.users()[user] || {}, st = DB.stats(user), h = DB.marks(user).slice(-8).reverse();
+        return '<div class="card c1"><h1>🧑‍🎓 ' + esc(user) + '</h1><p class="mu">Joined ' + dt(u.j) + " · Last login " + dt(u.l) + '</p><div class="grid"><div class="card stat"><b>' + st.pts + '</b>Points</div><div class="card stat"><b>' + st.games + '</b>Games played</div><div class="card stat"><b>' + st.avg + '%</b>Average mark</div><div class="card stat"><b>' + lesDoneSet().size + '/' + LES.length + '</b>Lessons done</div><div class="card stat"><b>' + new Set(DB.list(user, "challenge").filter((x) => x.d.ok).map((x) => x.d.i)).size + '</b>Challenges solved</div></div><p><button class="b o" onclick="go(\'activity\')">🗂️ View all my activity</button></p></div>' +
+          '<div class="card c2"><h2>📊 Best mark per topic</h2>' + Object.keys(TOPICS).map((k) => { const b = st.best[k] || 0; return "<p>" + esc(TOPICS[k]) + " — <b>" + b + '%</b></p><div class="bar"><i style="width:' + b + '%"></i></div>'; }).join("") + "</div>" +
+          '<div class="card c4"><h2>🕒 Recent games</h2>' + (h.length ? h.map((x) => "<p>" + esc(TOPICS[x.t] || x.t) + " — <b>" + x.s + "/" + x.n + "</b> · " + dt(x.at) + "</p>").join("") : '<p class="mu">No games yet. Try the Game tab!</p>') + "</div>";
+      }
+      function rankV() {
+        const r = DB.rank(), med = ["🥇", "🥈", "🥉"];
+        return '<div class="card c3"><h1>🏅 Ranking</h1><p class="mu">Points = sum of your best % in each topic (max ' + Object.keys(TOPICS).length * 100 + "). Ranking covers accounts on this device.</p>" +
+          '<table class="rk"><tr><th>#</th><th>Player</th><th>Points</th><th>Games</th></tr>' +
+          r.map((x, i) => '<tr class="' + (x.u === user ? "me" : "") + '"><td>' + (med[i] || i + 1) + "</td><td>" + esc(x.u) + "</td><td>" + x.pts + "</td><td>" + x.games + "</td></tr>").join("") + "</table></div>";
+      }
+      const AL = {
+        signup: ["🆕", "Signed up"], login: ["🔑", "Logged in"], logout: ["🚪", "Logged out"], page_view: ["👁️", "Opened page"],
+        lesson_open: ["📖", "Opened lesson"], lesson_done: ["✅", "Completed lesson"], code_run: ["▶️", "Ran code"], code_reset: ["↺", "Reset code"],
+        code_clear: ["🧹", "Cleared output"], code_copy: ["📋", "Copied code"], explain: ["💡", "Read explanation"], challenge: ["🎯", "Checked challenge"],
+        hint: ["🔎", "Used hint"], solution: ["👀", "Viewed solution"], var_lab: ["📦", "Variable lab"], loop_lab: ["🔁", "Loop lab"],
+        quiz_start: ["🎮", "Started quiz"], quiz_answer: ["❓", "Answered question"], quiz_done: ["🏆", "Finished quiz"], chat: ["💬", "Chat message"], export: ["📤", "Exported data"],
+      };
+      const GR = { page_view: "page", lesson_open: "lesson", lesson_done: "lesson", code_run: "code", code_reset: "code", code_clear: "code", code_copy: "code", explain: "code", var_lab: "code", loop_lab: "code", challenge: "challenge", hint: "challenge", solution: "challenge", quiz_start: "quiz", quiz_answer: "quiz", quiz_done: "quiz", chat: "chat", signup: "account", login: "account", logout: "account", export: "account" };
+      const AG = { all: "All activity", page: "Pages visited", lesson: "Lessons", code: "Code & labs", challenge: "Challenges", quiz: "Game / quizzes", chat: "Chat", account: "Account" };
+      let af = "all", ap = "all", aq = "";
+      function actDetail(r) {
+        const d = r.d || {};
+        switch (r.type) {
+          case "page_view": return "Page: " + d.page;
+          case "lesson_open": case "lesson_done": return d.t || "";
+          case "code_run": return d.id + " → " + (d.ok ? "OK" : "Error") + " · " + String(d.out || "").replace(/\s+/g, " ").slice(0, 70);
+          case "code_reset": case "code_clear": case "code_copy": case "explain": return d.id;
+          case "challenge": return (LES[d.i] ? LES[d.i].t : "") + " → " + (d.ok ? "✔ solved" : "✘ not yet");
+          case "hint": case "solution": return LES[d.i] ? LES[d.i].t : "";
+          case "var_lab": return d.op + " " + (d.n || "");
+          case "loop_lab": return d.s + " to " + d.e + ", step " + d.st + " (" + d.n + " rounds)";
+          case "quiz_start": return TOPICS[d.topic] || d.topic;
+          case "quiz_answer": return (TOPICS[d.topic] || d.topic) + ": " + (d.ok ? "✔ " : "✘ ") + String(d.q).replace(/\s+/g, " ").slice(0, 50);
+          case "quiz_done": return (TOPICS[d.t] || d.t) + ": " + d.s + "/" + d.n;
+          case "chat": return (d.role === "me" ? "You: " : "Bot: ") + String(d.text).slice(0, 70);
+          case "export": return d.fmt;
+          default: return "";
+        }
+      }
+      function actFiltered() {
+        const from = ap === "today" ? new Date().setHours(0, 0, 0, 0) : ap === "7d" ? Date.now() - 7 * 864e5 : 0, q = aq.trim().toLowerCase();
+        return DB.list(user).filter((r) => r.at >= from && (af === "all" || GR[r.type] === af) && (!q || ((AL[r.type] ? AL[r.type][1] : r.type) + " " + actDetail(r)).toLowerCase().includes(q))).reverse();
+      }
+      function actUpdate() {
+        const rows = actFiltered(), shown = rows.slice(0, 150);
+        $("#acount").textContent = rows.length + " record(s) found" + (rows.length > 150 ? " — showing the latest 150 (export to get everything)" : "") + ".";
+        $("#abody").innerHTML = shown.length ? shown.map((r) => "<tr><td>" + esc(new Date(r.at).toLocaleString()) + "</td><td>" + (AL[r.type] ? AL[r.type][0] + " " + AL[r.type][1] : esc(r.type)) + "</td><td>" + esc(actDetail(r)) + "</td></tr>").join("") : '<tr><td colspan="3" class="mu">No activity matches your filters.</td></tr>';
+      }
+      function dl(name, text, type) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type }));
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }
+      function exportAct(fmt) {
+        const rows = DB.list(user), u = DB.users()[user] || {};
+        if (fmt === "json") dl("activity-" + user + ".json", JSON.stringify({ user, joined: u.j ? new Date(u.j).toISOString() : null, lastLogin: u.l ? new Date(u.l).toISOString() : null, exportedAt: new Date().toISOString(), activity: rows.map((r) => ({ id: r.id, type: r.type, time: new Date(r.at).toISOString(), details: r.d })) }, null, 2), "application/json");
+        else {
+          const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+          dl("activity-" + user + ".csv", "id,user,type,time,details\n" + rows.map((r) => [r.id, q(user), r.type, new Date(r.at).toISOString(), q(JSON.stringify(r.d))].join(",")).join("\n"), "text/csv");
+        }
+        DB.log("export", { fmt });
+      }
+      function clearAct() {
+        if (!confirm("Delete ALL saved activity for " + user + "? Your account and quiz marks history will also be removed. This cannot be undone.")) return;
+        DB.clearUser(user);
+        lastPg = null;
+        render();
+      }
+      function actV() {
+        const all = DB.list(user), u = DB.users()[user] || {};
+        const solved = new Set(all.filter((x) => x.type === "challenge" && x.d.ok).map((x) => x.d.i)).size;
+        return '<div class="card c1"><h1>🗂️ My activity</h1><p class="mu">Everything you do is saved in the database under your username <b>' + esc(user) + '</b> and can be retrieved any time. Passwords are stored only as a salted PBKDF2 hash, never as plain text. Storage engine: <b>' + esc(DB.engine) + '</b>.</p>' +
+          '<div class="grid"><div class="card stat"><b>' + all.length + '</b>Total records</div><div class="card stat"><b>' + all.filter((x) => x.type === "code_run").length + '</b>Code runs</div><div class="card stat"><b>' + solved + '</b>Challenges solved</div><div class="card stat"><b>' + all.filter((x) => x.type === "quiz_done").length + '</b>Quizzes finished</div></div>' +
+          '<p class="mu">Account created ' + dt(u.j) + " · Last login " + dt(u.l) + '</p></div>' +
+          '<div class="card c4"><h2>🔎 Retrieve my data</h2><div class="filters"><div><label for="af">Type</label><select id="af" onchange="af=this.value;actUpdate()">' +
+          Object.keys(AG).map((k) => '<option value="' + k + '"' + (af === k ? " selected" : "") + ">" + AG[k] + "</option>").join("") +
+          '</select></div><div><label for="ap">Period</label><select id="ap" onchange="ap=this.value;actUpdate()">' +
+          [["all", "All time"], ["today", "Today"], ["7d", "Last 7 days"]].map((x) => '<option value="' + x[0] + '"' + (ap === x[0] ? " selected" : "") + ">" + x[1] + "</option>").join("") +
+          '</select></div><div><label for="aq">Search</label><input id="aq" value="' + esc(aq) + '" placeholder="e.g. loop, quiz, error…" oninput="aq=this.value;actUpdate()"></div></div>' +
+          '<p class="mu" id="acount" role="status" aria-live="polite"></p><div class="tw"><table class="rk"><thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead><tbody id="abody"></tbody></table></div>' +
+          '<div class="tools" style="margin-top:12px"><button class="b g" onclick="exportAct(\'json\')">⬇ Export JSON</button><button class="b g" onclick="exportAct(\'csv\')">⬇ Export CSV</button><button class="b o" onclick="clearAct()">🗑️ Delete my activity</button></div></div>';
+      }
+      const TB = [["learn", "📚", "Learn"], ["game", "🎮", "Game"], ["ranking", "🏅", "Ranking"], ["chat", "💬", "Chat"], ["profile", "👤", "Profile"]];
+      const tabbar = () => '<div class="tabbar" role="navigation" aria-label="Tabs">' + TB.map((t) => '<button class="' + (page === t[0] ? "on" : "") + '" onclick="go(\'' + t[0] + '\')"><span>' + t[1] + "</span>" + t[2] + "</button>").join("") + "</div>";
+      const PG = [
+        ["about", "👤 About"],
+        ["learn", "📚 Lessons"],
+        ["story", "📖 Story"],
+        ["game", "🎮 Game"],
+        ["videos", "🎬 Videos"],
+        ["chat", "💬 Chat"],
+        ["ranking", "🏅 Ranking"],
+        ["profile", "👤 Profile"],
+        ["activity", "🗂️ Activity"],
+      ];
+      function render() {
+        const keep = {};
+        ["un", "pw", "ci", "vn", "vval", "aq"].forEach((i) => { const e = $("#" + i); if (e) keep[i] = e.value; });
+        const fid = document.activeElement && document.activeElement.id;
+        const a = $("#app");
+        if (!user) {
+          a.innerHTML = '<nav><b>💻 Code Academy</b></nav><main id="main" tabindex="-1">' + homeV() + "</main>";
+        } else {
+          const V = { about: aboutV, learn: learnV, story: storyV, game: gameV, videos: videoV, chat: chatV, ranking: rankV, profile: profileV, activity: actV };
+          if (!V[page]) page = "about";
+          visit();
+          a.innerHTML =
+            '<nav aria-label="Main"><b>💻 Code Academy</b><span class="pill">⭐ ' + DB.stats(user).pts + '</span>' +
+            PG.map((p) =>
+              '<button class="nv ' + (page === p[0] ? "on" : "") + '"' + (page === p[0] ? ' aria-current="page"' : "") +
+              " onclick=\"go('" + p[0] + "')\">" + p[1] + "</button>").join("") +
+            '<button aria-label="Sound" aria-pressed="' + muted + '" onclick="muted=!muted;store.set(\'muted\',muted);render()">' +
+            (muted ? "🔇" : "🔊") + '</button><button onclick="logout()">Logout</button></nav><main id="main" tabindex="-1">' +
+            V[page]() + "</main>" + tabbar();
+        }
+        for (const i in keep) { const e = $("#" + i); if (e) e.value = keep[i]; }
+        if (fid) { const e = $("#" + fid); if (e) e.focus(); }
+        const m = $("#ms");
+        if (m) m.scrollTop = m.scrollHeight;
+        if ($("#abody")) actUpdate();
+      }
+      (async () => {
+        $("#app").innerHTML = '<main style="padding:40px;text-align:center" class="mu">Opening database…</main>';
+        await DB.init();
+        const su = store.get("session", {}).user;
+        if (su && has(DB.users(), su)) user = su;
+        page = location.hash.slice(1) || "about";
+        addEventListener("hashchange", () => {
+          page = location.hash.slice(1) || "about";
+          render();
+          scrollTo(0, 0);
+          focusMain();
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
